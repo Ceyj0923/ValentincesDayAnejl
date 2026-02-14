@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Meme</title>
+    <style>
+        #iloveyou-text {
+    font-size: 3em;
+    font-weight: bold;
+    color: pink;
+    margin-top: 20px;
+    animation: popIn 1s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Kisses effect */
+.kiss {
+    position: absolute;
+    font-size: 30px;
+    animation: kissFall 3s linear infinite;
+}
+
+@keyframes kissFall {
+    0% { transform: translateY(-50vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: black;
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 20px;
+            animation: fall 5s linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .gif-placeholder {
+            width: 300px;
+            height: 200px;
+            background-color: gray;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            border: 2px dashed white;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1.2em;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+        #yes-btn { background-color: green; color: white; }
+        #no-btn { background-color: red; color: white; }
+        .hidden { display: none; }
+
+        .grow {
+            animation: grow 2s ease-in-out forwards;
+        }
+        @keyframes grow {
+            0% { transform: scale(1); }
+            100% { transform: scale(10); position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 10; }
+        }
+
+        .flash {
+            background-color: white;
+            color: black;
+            animation: flash 0.5s ease-in-out;
+        }
+        @keyframes flash {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        #timer {
+            font-size: 2em;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts" id="hearts"></div>
+
+    <!-- Initial Screen -->
+    <div class="container" id="initial">
+        <h1>Will you be my Valentine's Day?</h1>
+        <img src="dog1.gif" class="gif-placeholder">
+        <button id="yes-btn">Yes</button>
+        <button id="no-btn">No</button>
+    </div>
+
+    <!-- Are you sure? -->
+    <div class="container hidden" id="sure">
+        <img src="dog 2.gif" class="gif-placeholder">
+        <h1>Are you sure?</h1>
+        <button id="sure-yes">Yes</button>
+        <button id="sure-no">No</button>
+    </div>
+
+    <!-- NO Countdown Section -->
+    <div class="container hidden" id="no-section">
+        <img src="cat1.gif" class="gif-placeholder">
+        <div id="timer">5</div>
+    </div>
+
+    <!-- Final YES -->
+   <div class="container hidden" id="final-yes">
+    <img src="yay-kitty.gif" class="gif-placeholder">
+    <div id="iloveyou-text">I LOVE YOU ❤️</div>
+</div>
+
+
+    <!-- Final NO -->
+    <div class="container hidden" id="final">
+        <img src="gun-doge.jpg" class="gif-placeholder">
+        <h1>WA KAY CHOICE KUNDI MOSUGOT KA</h1>
+    </div>
+
+    <script>
+        function startKisses() {
+    for (let i = 0; i < 40; i++) {
+        const kiss = document.createElement('div');
+        kiss.className = 'kiss';
+        kiss.textContent = '💋';
+        kiss.style.left = Math.random() * 100 + 'vw';
+        kiss.style.animationDelay = Math.random() * 3 + 's';
+        kiss.style.fontSize = (20 + Math.random() * 20) + 'px';
+        document.body.appendChild(kiss);
+    }
+}
+
+        // Raining hearts
+        const heartsContainer = document.getElementById('hearts');
+        for (let i = 0; i < 50; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsContainer.appendChild(heart);
+        }
+
+        // DOM Elements
+        const initial = document.getElementById('initial');
+        const sure = document.getElementById('sure');
+        const noSection = document.getElementById('no-section');
+        const finalYes = document.getElementById('final-yes');
+        const finalNo = document.getElementById('final');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const sureYes = document.getElementById('sure-yes');
+        const sureNo = document.getElementById('sure-no');
+        const timer = document.getElementById('timer');
+
+        // Initial No → Grow Yes button
+        noBtn.addEventListener('click', () => {
+            yesBtn.classList.add('grow');
+            noBtn.style.display = 'none';
+            setTimeout(() => {
+                initial.classList.add('hidden');
+                sure.classList.remove('hidden');
+            }, 2000);
+        });
+
+        // Initial Yes → Go to sure
+        yesBtn.addEventListener('click', () => {
+            initial.classList.add('hidden');
+            sure.classList.remove('hidden');
+        });
+        sureYes.addEventListener('click', () => {
+    sure.classList.add('hidden');
+    finalYes.classList.remove('hidden');
+    startKisses(); // 💋 start kiss animation
+});
+
+
+        // Sure Yes → Show Final YES
+        sureYes.addEventListener('click', () => {
+            sure.classList.add('hidden');
+            finalYes.classList.remove('hidden');
+        });
+
+        // Sure No → Countdown → Final NO
+        sureNo.addEventListener('click', () => {
+            sure.classList.add('hidden');
+            noSection.classList.remove('hidden');
+
+            let count = 5;
+            const countdown = setInterval(() => {
+                timer.textContent = count;
+                count--;
+
+                if (count < 0) {
+                    clearInterval(countdown);
+                    noSection.classList.add('flash');
+
+                    setTimeout(() => {
+                        noSection.classList.add('hidden');
+                        finalNo.classList.remove('hidden');
+                    }, 500);
+                }
+            }, 1000);
+        });
+
+    </script>
+</body>
+</html>
